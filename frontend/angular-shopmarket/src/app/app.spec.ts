@@ -1,24 +1,27 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { of } from 'rxjs';
+import Keycloak from 'keycloak-js';
 import { App } from './app';
+import { ProductService } from './services/product';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        // fake Keycloak: a logged-out user, no redirection
+        { provide: Keycloak, useValue: { authenticated: false, tokenParsed: undefined, login: () => {}, register: () => {}, logout: () => {} } },
+        { provide: ProductService, useValue: { getProductCatalog: () => of({ products: [], categories: [] }) } },
+      ],
+    }).compileComponents();
   });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-shopmarket');
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });
