@@ -36,7 +36,7 @@ services:
     restart: unless-stopped
     mem_limit: 512m
     environment:
-      DB_URL: jdbc:mysql://db:3306/shopmark-db
+      DB_URL: jdbc:mysql://db:3306/shopmark-db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
       DB_USERNAME: shop
       DB_PASSWORD: ${DB_PASSWORD}
       KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/shopmarket
