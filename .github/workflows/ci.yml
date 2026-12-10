@@ -13,15 +13,15 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     services:
-      db:                                   # throwaway database for the tests
-        image: mariadb:11.4
+      db:
+        image: mysql:8.4
         env:
-          MARIADB_ROOT_PASSWORD: test
-          MARIADB_DATABASE: shopmark-db
+          MYSQL_ROOT_PASSWORD: test
+          MYSQL_DATABASE: shopmark-db
         ports: ["3306:3306"]
         options: >-
-          --health-cmd="healthcheck.sh --connect --innodb_initialized"
-          --health-interval=10s --health-retries=10
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ptest"
+          --health-interval=10s --health-timeout=5s --health-retries=10
     defaults:
       run:
         working-directory: backend/spring-boot-shopmarket
