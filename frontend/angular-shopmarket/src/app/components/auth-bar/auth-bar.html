@@ -1,0 +1,16 @@
+<header>
+  @if (loggedIn) {
+    <span>Hello {{ username }}</span>
+    <button type="button" (click)="callMe()">Who am I?</button>
+    <button type="button" (click)="callAdmin()">Admin ping</button>
+    <button type="button" (click)="logout()">Log out</button>
+    <button type="button" (click)="callMyOrders()">My orders</button>
+  } @else {
+    <button type="button" (click)="login()">Log in</button>
+    <button type="button" (click)="register()">Sign up</button>
+  }
+</header>
+
+@if (apiResult()) {
+  <pre>{{ apiResult() }}</pre>
+}
