@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Product } from '../common/product';
 import { forkJoin, map, Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface ProductCatalog {
   products: Product[];
@@ -13,7 +14,7 @@ export interface ProductCatalog {
 })
 export class ProductService {
 
-  private readonly baseUrl = 'http://localhost:8080/api';
+  private readonly baseUrl = environment.apiUrl;;
 
   constructor(private httpClient: HttpClient) { }
 

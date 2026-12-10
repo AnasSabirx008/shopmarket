@@ -12,9 +12,10 @@ import {
   INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
   includeBearerTokenInterceptor,
 } from 'keycloak-angular';
+import { environment } from '../environments/environment';
 
 const apiCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
-  urlPattern: /^http:\/\/localhost:8080\/api(\/.*)?$/i,
+  urlPattern: /^(http:\/\/localhost:8080)?\/api(\/.*)?$/i,
 });
 
 export const appConfig: ApplicationConfig = {
@@ -25,7 +26,7 @@ export const appConfig: ApplicationConfig = {
 
   provideKeycloak({
       config: {
-        url: 'http://localhost:8180',
+        url: environment.keycloakUrl,
         realm: 'shopmarket',
         clientId: 'shopmarket-frontend',
       },
